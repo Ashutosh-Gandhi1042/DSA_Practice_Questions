@@ -1,15 +1,24 @@
+
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        for(int i=0;i<nums.size();i++)
-        {
-            nums[i]=abs(nums[i]);
+        long long first = 0, second = 0;
+
+        for (int x : nums) {
+            long long val = abs((long long)x);
+
+            if (val >= first) {
+                second = first;
+                first = val;
+            } else if (val > second) {
+                second = val;
+            }
         }
-        sort(nums.begin(),nums.end());
-        int n=nums.size();
-        return (long long)nums[n-1]*nums[n-2]*pow(10,5);
+
+        return first * second * 100000;
     }
 };
+
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
